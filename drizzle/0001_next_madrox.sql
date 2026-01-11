@@ -1,0 +1,1 @@
+ALTER TABLE `wrong_questions` ADD `question_id` text NOT NULL;

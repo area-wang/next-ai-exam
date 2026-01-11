@@ -1,88 +1,125 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { BookOpen, Brain, FileText, TrendingUp, Target, Sparkles } from 'lucide-react';
 
 export default function Home() {
-	return (
-		<div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-			<main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-				<Image
-					className="dark:invert"
-					src="/next.svg"
-					alt="Next.js logo"
-					width={180}
-					height={38}
-					priority
-				/>
-				<ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-					<li className="mb-2 tracking-[-.01em]">
-						Get started by editing{" "}
-						<code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-							src/app/page.tsx
-						</code>
-						.
-					</li>
-					<li className="tracking-[-.01em]">
-						Save and see your changes instantly.
-					</li>
-				</ol>
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+              <span className="block">智能试题生成</span>
+              <span className="block" style={{ color: 'var(--primary)' }}>
+                AI驱动的个性化学习
+              </span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl" style={{ color: 'var(--text)' }}>
+              为1-9年级学生提供专业的试题生成、智能阅卷、错题管理和学习分析服务
+            </p>
+            <div className="mt-10 flex justify-center gap-4">
+              <Link
+                href="/register"
+                className="rounded-full px-8 py-3 text-base font-medium text-white transition-all hover:opacity-90 cursor-pointer"
+                style={{ backgroundColor: 'var(--cta)' }}
+              >
+                立即开始
+              </Link>
+              <Link
+                href="/login"
+                className="rounded-full border-2 px-8 py-3 text-base font-medium transition-all hover:bg-white/10 cursor-pointer"
+                style={{ borderColor: 'var(--primary)', color: 'var(--primary)' }}
+              >
+                登录账户
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
-				<div className="flex gap-4 items-center flex-col sm:flex-row">
-					<a
-						className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-						href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Read our docs
-					</a>
-				</div>
-			</main>
-			<footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image
-						aria-hidden
-						src="/file.svg"
-						alt="File icon"
-						width={16}
-						height={16}
-					/>
-					Learn
-				</a>
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image
-						aria-hidden
-						src="/window.svg"
-						alt="Window icon"
-						width={16}
-						height={16}
-					/>
-					Examples
-				</a>
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image
-						aria-hidden
-						src="/globe.svg"
-						alt="Globe icon"
-						width={16}
-						height={16}
-					/>
-					Go to nextjs.org →
-				</a>
-			</footer>
-		</div>
-	);
+      {/* Features Section */}
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-center text-3xl font-bold sm:text-4xl mb-12">
+            核心功能
+          </h2>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <FeatureCard
+              icon={<Sparkles className="h-8 w-8" />}
+              title="AI智能生成试题"
+              description="支持多种试卷类型，自动生成符合年级和知识点的高质量试题"
+            />
+            <FeatureCard
+              icon={<Brain className="h-8 w-8" />}
+              title="自动阅卷批改"
+              description="AI自动批改客观题和主观题，提供详细的答案解析和评分"
+            />
+            <FeatureCard
+              icon={<FileText className="h-8 w-8" />}
+              title="在线答题考试"
+              description="模拟真实考试环境，支持倒计时、自动提交和成绩统计"
+            />
+            <FeatureCard
+              icon={<Target className="h-8 w-8" />}
+              title="错题本管理"
+              description="自动收集错题，支持筛选、导出和举一反三练习"
+            />
+            <FeatureCard
+              icon={<TrendingUp className="h-8 w-8" />}
+              title="学习进度追踪"
+              description="可视化学习数据，生成个性化学习报告和知识点图谱"
+            />
+            <FeatureCard
+              icon={<BookOpen className="h-8 w-8" />}
+              title="AI对话辅导"
+              description="针对错题进行多轮对话辅导，深入理解知识点"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl rounded-2xl p-12 text-center" style={{ backgroundColor: 'var(--card-bg)' }}>
+          <h2 className="text-3xl font-bold sm:text-4xl mb-4">
+            开始您的智能学习之旅
+          </h2>
+          <p className="text-lg mb-8" style={{ color: 'var(--text)' }}>
+            注册即送100虚拟币，立即体验AI驱动的个性化学习
+          </p>
+          <Link
+            href="/register"
+            className="inline-block rounded-full px-8 py-3 text-base font-medium text-white transition-all hover:opacity-90 cursor-pointer"
+            style={{ backgroundColor: 'var(--cta)' }}
+          >
+            免费注册
+          </Link>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t py-8" style={{ borderColor: 'var(--border)' }}>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-sm" style={{ color: 'var(--text)' }}>
+            © 2025 智能试题生成平台. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
+  return (
+    <div
+      className="rounded-xl p-6 transition-all hover:shadow-lg cursor-pointer"
+      style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border)' }}
+    >
+      <div className="mb-4" style={{ color: 'var(--primary)' }}>
+        {icon}
+      </div>
+      <h3 className="mb-2 text-xl font-semibold">{title}</h3>
+      <p style={{ color: 'var(--text)' }}>{description}</p>
+    </div>
+  );
 }

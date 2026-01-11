@@ -1,26 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-	--background: #ffffff;
-	--foreground: #171717;
-}
-
-@theme inline {
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--font-sans: var(--font-geist-sans);
-	--font-mono: var(--font-geist-mono);
+	--primary: #0D9488;
+	--secondary: #2DD4BF;
+	--cta: #EA580C;
+	--background: #F0FDFA;
+	--text: #134E4A;
+	--border: #5EEAD4;
+	--card-bg: rgba(255, 255, 255, 0.9);
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--background: #0a0a0a;
-		--foreground: #ededed;
+		--background: #0f172a;
+		--text: #e2e8f0;
+		--card-bg: rgba(30, 41, 59, 0.9);
+		--border: #334155;
 	}
 }
 
 body {
 	background: var(--background);
-	color: var(--foreground);
-	font-family: Arial, Helvetica, sans-serif;
+	color: var(--text);
+	font-family: 'Open Sans', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: 'Poppins', sans-serif;
 }

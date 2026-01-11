@@ -195,9 +195,25 @@ dist
 .wrangler/
 .env*
 !.env.example
-.dev.vars*
+.dev.vars
 !.dev.vars.example
 
 ### OpenNext ###
 .open-next/
 next-env.d.ts
+
+### Drizzle ###
+# 本地数据库文件
+*.db
+*.db-shm
+*.db-wal
+
+### IDE ###
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+### Build artifacts ###
+open-next.config.ts

@@ -1,0 +1,2 @@
+# JWT 密钥
+JWT_SECRET=your-jwt-secret-key-change-this-in-production

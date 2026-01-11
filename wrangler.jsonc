@@ -15,5 +15,12 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
+	"upload_source_maps": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "ai-exam-db",
+			"database_id": "815f16a5-c7e4-4c5c-8990-6e2a0140fffe"
+		}
+	]
 }
